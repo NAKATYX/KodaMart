@@ -1,0 +1,124 @@
+/* Kodamart Design Tokens */
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-Thin.ttf') format('truetype'); font-weight: 100; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-ExtraLight.ttf') format('truetype'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-Light.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Sora'; src: url('/fonts/Sora-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-ExtraLight.ttf') format('truetype'); font-weight: 200; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-Light.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-SemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('/fonts/Manrope-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: swap; }
+
+:root {
+  --koda-orange:  #FF8A00;
+  --deep-plum:    #2B0B5E;
+  --light-amber:  #FFBE5C;
+  --cream:        #FFF5E6;
+  --sale-red:     #E63946;
+  --ink:          #1A1A1A;
+  --white:        #FFFFFF;
+
+  --neutral-50:   #FAFAF7;
+  --neutral-100:  #F4F2EC;
+  --neutral-200:  #E7E4DC;
+  --neutral-300:  #CFCBC1;
+  --neutral-500:  #8A867D;
+  --neutral-600:  #5F5E5A;
+  --neutral-800:  #2E2C28;
+
+  --bg:           var(--white);
+  --bg-soft:      var(--cream);
+  --bg-anchor:    var(--deep-plum);
+  --border:       var(--neutral-200);
+  --border-strong:var(--neutral-300);
+  --divider:      var(--neutral-100);
+
+  --fg-1:         var(--ink);
+  --fg-2:         var(--neutral-600);
+  --fg-3:         var(--neutral-500);
+  --fg-on-plum-1: var(--white);
+  --fg-on-plum-2: var(--light-amber);
+  --fg-on-orange: var(--white);
+
+  --accent:       var(--koda-orange);
+  --accent-press: #E67A00;
+  --accent-soft:  #FFE7C8;
+  --link:         var(--koda-orange);
+  --focus-ring:   #FF8A0066;
+
+  --sale:         var(--sale-red);
+  --success:      #2E8B57;
+  --warning:      var(--light-amber);
+
+  --font-display: 'Sora', system-ui, sans-serif;
+  --font-body:    'Manrope', system-ui, sans-serif;
+
+  --weight-black:     800;
+  --weight-extrabold: 800;
+  --weight-bold:      700;
+  --weight-semibold:  600;
+  --weight-medium:    500;
+  --weight-regular:   400;
+
+  --fs-display-xl: clamp(56px, 8vw, 96px);
+  --fs-display-l:  clamp(40px, 6vw, 72px);
+  --fs-h1:         clamp(32px, 4vw, 56px);
+  --fs-h2:         clamp(26px, 3vw, 40px);
+  --fs-h3:         24px;
+  --fs-h4:         20px;
+  --fs-body-l:     18px;
+  --fs-body:       16px;
+  --fs-small:      14px;
+  --fs-eyebrow:    13px;
+
+  --lh-tight:   1.05;
+  --lh-snug:    1.2;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.65;
+
+  --tracking-tight:   -0.02em;
+  --tracking-normal:  0;
+  --tracking-wide:    0.06em;
+  --tracking-eyebrow: 0.18em;
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-pill: 999px;
+
+  --shadow-sm:     0 1px 2px rgba(43,11,94,.06);
+  --shadow-md:     0 6px 16px rgba(43,11,94,.08), 0 2px 4px rgba(43,11,94,.04);
+  --shadow-lg:     0 18px 40px rgba(43,11,94,.12), 0 4px 10px rgba(43,11,94,.06);
+  --shadow-orange: 0 10px 24px rgba(255,138,0,.28);
+
+  --container-narrow: 720px;
+  --container:        1120px;
+  --container-wide:   1280px;
+  --gutter:           24px;
+
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-enter:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit:     cubic-bezier(0.4, 0, 0.6, 1);
+  --dur-fast:   120ms;
+  --dur-normal: 200ms;
+  --dur-slow:   320ms;
+}

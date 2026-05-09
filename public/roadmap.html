@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kodamart — 2-Month Launch Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── Tokens ── */
+    :root {
+      --orange:   #FF8A00;
+      --orange-lt:#FFF5E6;
+      --plum:     #3B1F5E;
+      --plum-lt:  #F3EEF9;
+      --dark:     #1A1917;
+      --mid:      #5F5E5A;
+      --border:   #E8E6E0;
+      --white:    #FFFFFF;
+      --green:    #1A7A4A;
+      --green-lt: #E8F5EE;
+    }
+
+    /* ── Base ── */
+    html { font-size: 15px; }
+    body {
+      font-family: 'Sora', sans-serif;
+      background: #F9F7F4;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── Print button bar ── */
+    .print-bar {
+      background: var(--plum);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .print-bar-label {
+      color: #C9B8E8;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: lowercase;
+      letter-spacing: 0.04em;
+    }
+    .print-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 24px;
+      font-family: 'Sora', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: lowercase;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+      transition: opacity .15s;
+    }
+    .print-btn:hover { opacity: .88; }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 56px 40px 80px;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      background: var(--plum);
+      border-radius: 20px;
+      padding: 52px 48px 44px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      right: -40px; top: -40px;
+      width: 220px; height: 220px;
+      background: var(--orange);
+      border-radius: 50%;
+      opacity: .18;
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      right: 30px; top: 30px;
+      width: 100px; height: 100px;
+      background: var(--orange);
+      border-radius: 50%;
+      opacity: .22;
+    }
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: #FFBE5C;
+      margin-bottom: 16px;
+    }
+    .cover-title {
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      text-transform: lowercase;
+      line-height: 1.15;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-title span { color: var(--orange); }
+    .cover-sub {
+      font-size: 15px;
+      color: #C9B8E8;
+      max-width: 540px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta {
+      margin-top: 36px;
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .cover-meta-item { }
+    .cover-meta-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: #9D8ABF;
+      margin-bottom: 4px;
+    }
+    .cover-meta-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── State summary box ── */
+    .state-box {
+      background: var(--plum-lt);
+      border: 1.5px solid #D5C8EC;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+    }
+    .state-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--plum);
+      margin-bottom: 16px;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 32px;
+    }
+    .state-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--dark);
+    }
+    .state-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .state-dot.done   { background: var(--green); }
+    .state-dot.todo   { background: #C9B8E8; }
+
+    /* ── Month header ── */
+    .month-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      margin-top: 56px;
+    }
+    .month-badge {
+      background: var(--orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      border-radius: 999px;
+      padding: 5px 14px;
+      white-space: nowrap;
+    }
+    .month-title {
+      font-size: 24px;
+      font-weight: 800;
+      text-transform: lowercase;
+      color: var(--dark);
+    }
+    .month-line {
+      flex: 1;
+      height: 2px;
+      background: var(--border);
+    }
+
+    /* ── Week card ── */
+    .week {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .week-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 28px 18px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .week-num {
+      background: var(--orange-lt);
+      color: var(--orange);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      border-radius: 8px;
+      padding: 4px 10px;
+      white-space: nowrap;
+    }
+    .week-title {
+      font-size: 17px;
+      font-weight: 800;
+      text-transform: lowercase;
+      color: var(--dark);
+      flex: 1;
+    }
+    .week-goal {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mid);
+      font-style: italic;
+    }
+    .week-body { padding: 20px 28px 24px; }
+    .week-goal-line {
+      font-size: 13px;
+      color: var(--mid);
+      font-style: italic;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Task items ── */
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .task {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--dark);
+    }
+    .task-check {
+      width: 18px; height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .task strong { font-weight: 700; }
+    .task .file {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--plum);
+      background: var(--plum-lt);
+      border-radius: 5px;
+      padding: 1px 6px;
+      white-space: nowrap;
+    }
+    .task .note {
+      font-size: 12px;
+      color: var(--mid);
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* ── Sub-list ── */
+    .sub-list {
+      list-style: none;
+      margin-top: 8px;
+      margin-left: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sub-list li {
+      font-size: 12.5px;
+      color: var(--mid);
+      padding-left: 14px;
+      position: relative;
+    }
+    .sub-list li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    /* ── Callout boxes ── */
+    .callout {
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-top: 16px;
+    }
+    .callout.orange {
+      background: var(--orange-lt);
+      border-left: 4px solid var(--orange);
+    }
+    .callout.green {
+      background: var(--green-lt);
+      border-left: 4px solid var(--green);
+    }
+    .callout.plum {
+      background: var(--plum-lt);
+      border-left: 4px solid var(--plum);
+    }
+    .callout strong { font-weight: 700; }
+
+    /* ── Dependency section ── */
+    .dep-section {
+      background: var(--dark);
+      border-radius: 16px;
+      padding: 32px 36px;
+      margin-top: 56px;
+    }
+    .dep-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--orange);
+      margin-bottom: 20px;
+    }
+    .dep-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dep-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .dep-week {
+      font-weight: 700;
+      color: var(--orange);
+      min-width: 60px;
+    }
+    .dep-name {
+      color: #fff;
+      font-weight: 600;
+      min-width: 200px;
+    }
+    .dep-arrow { color: #5F5E5A; font-size: 11px; }
+    .dep-note { color: #9D9994; font-size: 12px; }
+
+    /* ── Out of scope ── */
+    .oos-section {
+      margin-top: 40px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+    .oos-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--mid);
+      margin-bottom: 16px;
+    }
+    .oos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .oos-item {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--mid);
+    }
+    .oos-x {
+      color: #ccc;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .oos-reason {
+      font-size: 11.5px;
+      color: #aaa;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* ── Footer ── */
+    .doc-footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .doc-footer-brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--dark);
+      text-transform: lowercase;
+    }
+    .doc-footer-brand span { color: var(--orange); }
+    .doc-footer-note {
+      font-size: 12px;
+      color: var(--mid);
+    }
+
+    /* ── Print styles ── */
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      .print-bar { display: none !important; }
+      .page { padding: 32px 24px 48px; max-width: 100%; }
+      .cover { border-radius: 12px; padding: 36px 32px; }
+      .cover-title { font-size: 28px; }
+      .week { break-inside: avoid; }
+      .month-header { margin-top: 36px; }
+      .dep-section { break-inside: avoid; }
+      .oos-section { break-inside: avoid; }
+      @page { margin: 16mm 14mm; size: A4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print bar (hidden on print) -->
+  <div class="print-bar">
+    <span class="print-bar-label">kodamart · launch roadmap · april 2026</span>
+    <button class="print-btn" onclick="window.print()">⬇ download as PDF</button>
+  </div>
+
+  <div class="page">
+
+    <!-- Cover -->
+    <div class="cover">
+      <div class="cover-eyebrow">kodamart · internal document</div>
+      <h1 class="cover-title">2-month launch<br /><span>roadmap.</span></h1>
+      <p class="cover-sub">
+        a week-by-week plan to take kodamart from its current working frontend to a fully live, operational, and customer-ready product.
+      </p>
+      <div class="cover-meta">
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">prepared</div>
+          <div class="cover-meta-value">April 2026</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">target go-live</div>
+          <div class="cover-meta-value">June 2026</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">market</div>
+          <div class="cover-meta-value">Lagos, Nigeria</div>
+        </div>
+        <div class="cover-meta-item">
+          <div class="cover-meta-label">model</div>
+          <div class="cover-meta-value">WhatsApp-first commerce</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Current state -->
+    <div class="state-box">
+      <div class="state-box-title">current state — what exists today</div>
+      <div class="state-grid">
+        <div class="state-item">
+          <div class="state-dot done"></div>
+          <span>full React frontend (Home, Category, Product, Search, About)</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot done"></div>
+          <span>cart with WhatsApp checkout flow</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot done"></div>
+          <span>product catalog structure &amp; filtering</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot done"></div>
+          <span>mobile-responsive design &amp; brand system</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot todo"></div>
+          <span>real products, prices &amp; WhatsApp number</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot todo"></div>
+          <span>real product photography</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot todo"></div>
+          <span>live deployment on kodamart.ng</span>
+        </div>
+        <div class="state-item">
+          <div class="state-dot todo"></div>
+          <span>SEO, analytics, order operations</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MONTH 1 -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="month-header">
+      <div class="month-badge">month 1</div>
+      <div class="month-title">foundation</div>
+      <div class="month-line"></div>
+    </div>
+
+    <!-- Week 1 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 1</div>
+        <div class="week-title">content &amp; real data</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: the site reflects your actual business — not placeholder data.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>replace all placeholder products</strong> with your real inventory in <span class="file">src/data/products.js</span> — real names, real prices in naira, real categories.
+              <span class="note">each product needs: id, category, brand, name, price. optional: was (sale price), tag (badge), rating, reviews.</span>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>update the WhatsApp number</strong> — the placeholder <code>2348012345678</code> appears in 4 files:
+              <ul class="sub-list">
+                <li>CartDrawer.jsx — checkout link</li>
+                <li>Product.jsx — "ask on whatsapp" button on product page</li>
+                <li>WhatsAppButton.jsx — floating chat button</li>
+                <li>Footer.jsx — footer links (2 occurrences)</li>
+              </ul>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>verify the delivery promise</strong> — "90 minutes across lagos" appears in the hero, trust strip, product page, and cart. confirm this is accurate for your operations or update the time.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>update footer legal line</strong> in <span class="file">Footer.jsx</span> — confirm your registered entity name and that <code>kodamart.ng</code> is the correct domain.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>fix the newsletter form</strong> — currently fires a browser alert on submit. connect to Mailchimp, ConvertKit, or a Google Form as a temporary solution.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>typographical edits</strong> — any headline, subheading, or copy changes across the site.
+            </div>
+          </li>
+        </ul>
+        <div class="callout orange">
+          <strong>this is the most critical week.</strong> every other task depends on real data being in place. do not deploy or share the site until this is done.
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 2</div>
+        <div class="week-title">real product images</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: replace SVG icon placeholders with actual product photography.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>choose an image strategy:</strong>
+              <ul class="sub-list">
+                <li><strong>Option A (recommended):</strong> add an <code>image</code> field to each product in products.js. update ProductPhoto.jsx to render &lt;img&gt; when image is present, fall back to SVG otherwise.</li>
+                <li><strong>Option B:</strong> keep SVG cards on the catalog grid, only show real photos on the product detail page gallery.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>source your images</strong> — manufacturer press kits (Apple, Samsung, Sony all have press portals), your own product photography, or high-quality stock.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>optimise images before uploading</strong> — convert to WebP format, keep each file under 200KB. use squoosh.app (free, browser-based).
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>fix the product gallery thumbnails</strong> in <span class="file">Product.jsx</span> — currently renders 4 identical placeholder thumbnails. remove them or wire up real alternate angles.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 3</div>
+        <div class="week-title">deployment &amp; domain</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: the site is live on a real URL that customers can visit.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>register kodamart.ng</strong> — use a NiRA-accredited registrar: DomainKing.ng, QServers, or Whogohost. budget roughly ₦15,000–₦25,000/year.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>push code to GitHub</strong> — create a private repository. this is required for Vercel deployment and gives you version history.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>deploy to Vercel</strong> (free tier) — connect your GitHub repo at vercel.com. Vercel auto-detects Vite and builds correctly. zero config needed.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>attach custom domain</strong> — point kodamart.ng to Vercel in your domain registrar's DNS settings. Vercel provides exact instructions. HTTPS is automatic.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>set up www redirect</strong> — www.kodamart.ng should redirect to kodamart.ng (Vercel handles this in one toggle).
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>end-to-end test on the live URL</strong> — verify WhatsApp links open correctly on a real Android phone, cart works, all pages load, no broken images.
+            </div>
+          </li>
+        </ul>
+        <div class="callout green">
+          <strong>expected cost:</strong> domain ≈ ₦20,000/year · Vercel hosting: free for this traffic level. total month-one infrastructure cost is your domain registration only.
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 4</div>
+        <div class="week-title">SEO &amp; page metadata</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: Google can index the site. links shared on WhatsApp and Instagram show a proper preview card.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>add dynamic page titles</strong> per route using react-helmet-async:
+              <ul class="sub-list">
+                <li>Home → "Kodamart — Curated Electronics, Lagos"</li>
+                <li>Category → "Phones — Kodamart", "Audio — Kodamart", etc.</li>
+                <li>Product → "[Product Name] — Kodamart" (pulled from product data)</li>
+                <li>About → "About — Kodamart"</li>
+              </ul>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>add Open Graph meta tags</strong> — title, description, and image. these control how links appear when shared on WhatsApp, X, and Instagram. use a single branded OG image (1200×630px) as the default.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>create OG image</strong> — a simple branded card: Kodamart logo on orange background, tagline "curated electronics. delivered in 90 minutes." size: 1200×630px. place in <span class="file">public/og.jpg</span>.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>add robots.txt and sitemap.xml</strong> in the <span class="file">public/</span> folder. include all category and product URLs in the sitemap.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>register on Google Search Console</strong> at search.google.com/search-console — add kodamart.ng, verify ownership, submit the sitemap. free.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>create Google Business Profile</strong> — search "Google Business Profile" and add "Kodamart Lagos" with your address, WhatsApp number, and hours. free, and shows you on Google Maps.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════ -->
+    <!-- MONTH 2 -->
+    <!-- ═══════════════════════════════════════ -->
+    <div class="month-header">
+      <div class="month-badge">month 2</div>
+      <div class="month-title">operational readiness</div>
+      <div class="month-line"></div>
+    </div>
+
+    <!-- Week 5 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 5</div>
+        <div class="week-title">order operations &amp; WhatsApp flow</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: you can handle incoming WhatsApp orders reliably without losing any.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>switch to WhatsApp Business</strong> — download the WhatsApp Business app (free). set up your business profile with your name, address, category, hours, and a short description. this is different from personal WhatsApp.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>set a greeting message</strong> — auto-sent when someone messages for the first time. example: <em>"hi! thanks for reaching out to kodamart. share your order details and delivery address and we'll confirm in under 10 minutes."</em>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>set an away message</strong> — for hours outside your delivery window. example: <em>"we're offline right now but we'll confirm your order first thing when we're back at [time]."</em>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>set up an order log</strong> — a Google Sheet with columns: Date · Customer Name · Items Ordered · Total · Delivery Address · Status · Notes. log every WhatsApp order. this is your operational backbone.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>document your delivery process</strong> — who picks and packs? who delivers? what's the cutoff time for same-day 90-minute delivery? what happens on weekends and public holidays?
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>document your returns process</strong> — the site promises 30-day returns. write the exact steps so every return is handled the same way. who contacts whom? who arranges pickup? how is the refund processed?
+            </div>
+          </li>
+        </ul>
+        <div class="callout plum">
+          <strong>note:</strong> no payment gateway is needed in month 2. your WhatsApp-first checkout is the right model for this stage. collect payment on delivery (cash or bank transfer) until you have consistent order volume — then add Paystack in month 3.
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 6 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 6</div>
+        <div class="week-title">UX polish &amp; mobile QA</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: the site feels professional on the devices your customers actually use — mid-range Android on mobile data.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>full mobile QA pass</strong> — test every page on a real Android device in Chrome. check: cart drawer open/close, WhatsApp checkout link, search, product pages, image loading, back navigation.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>add cart persistence</strong> — currently the cart in CartContext.jsx clears on page refresh. add localStorage sync (approximately 10 lines of code) so customers don't lose their basket when they navigate away.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>slow connection test</strong> — in Chrome DevTools → Network → "Slow 3G" simulate Nigerian mobile data. identify anything that loads slowly or blocks the page.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>verify search on real products</strong> — the search page queries by name, brand, and category. test with your real product names to confirm it returns sensible results.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>cross-device check</strong> — test on at least: Android (Chrome), iPhone (Safari), desktop (Chrome + Firefox).
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>accessibility check</strong> — run Chrome's Lighthouse audit. fix any critical accessibility issues (button labels, contrast, focus states).
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Week 7 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 7</div>
+        <div class="week-title">analytics &amp; monitoring</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: you know what customers are doing and you're alerted immediately when something breaks.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>install Plausible Analytics or Google Analytics 4</strong> — track: page views per route, sessions, bounce rate, and geographic location. Plausible is simpler, privacy-friendly, and costs $9/month. GA4 is free.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>track the WhatsApp checkout event</strong> — fire a custom analytics event when a customer taps "checkout on whatsapp" in the cart drawer. this is your primary conversion metric — the single most important number to watch.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>set up Sentry (free tier)</strong> — paste one script tag and you'll receive an email every time a JavaScript error occurs in production. takes 15 minutes to set up and catches real customer-facing bugs automatically.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>enable Vercel Analytics</strong> — already built into Vercel dashboard. gives you Core Web Vitals (performance scores) per page with zero setup.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>create a weekly review habit</strong> — every Monday, check: WhatsApp orders received · checkout events triggered · most viewed products · any Sentry errors. 15 minutes per week.
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Week 8 -->
+    <div class="week">
+      <div class="week-header">
+        <div class="week-num">week 8</div>
+        <div class="week-title">pre-launch QA &amp; go live</div>
+      </div>
+      <div class="week-body">
+        <div class="week-goal-line">goal: invite real customers. nothing is broken. you're confident.</div>
+        <ul class="task-list">
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>run a full Lighthouse audit</strong> on the live site at web.dev/measure — aim for 90+ on Performance and 100 on Accessibility. fix anything below 80.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>add legal pages</strong> — Privacy Policy and Terms of Service. minimum coverage: what data you collect (email from newsletter), how orders work, returns policy. link both in the footer. use a template and customise for Nigeria.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>soft launch to 10–20 people</strong> — friends, family, early customers. give them the URL. watch them navigate. ask where they got confused and what they expected to find that wasn't there. fix it.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>fix everything from soft launch feedback</strong> — set a 48-hour window to resolve issues before the public announcement.
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>public launch announcement</strong>:
+              <ul class="sub-list">
+                <li>Instagram post with product photos + the URL</li>
+                <li>X/Twitter post</li>
+                <li>WhatsApp status broadcast to your contacts</li>
+                <li>LinkedIn post if your target market is there</li>
+              </ul>
+            </div>
+          </li>
+          <li class="task">
+            <div class="task-check"></div>
+            <div>
+              <strong>monitor for 48 hours post-launch</strong> — keep Sentry and WhatsApp open. respond to every message within 10 minutes. first impressions matter.
+            </div>
+          </li>
+        </ul>
+        <div class="callout green">
+          <strong>you are live.</strong> the goal after launch week is your first 10 real orders. focus on fulfilling each one perfectly and collecting honest feedback — not on adding new features.
+        </div>
+      </div>
+    </div>
+
+    <!-- Dependency map -->
+    <div class="dep-section">
+      <div class="dep-title">dependency order — what unlocks what</div>
+      <div class="dep-grid">
+        <div class="dep-row">
+          <span class="dep-week">week 1</span>
+          <span class="dep-name">real data &amp; copy</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">unblocks everything. do this first.</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 2</span>
+          <span class="dep-name">real product images</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">needs week 1 products in place</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 3</span>
+          <span class="dep-name">deploy &amp; domain</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">can run in parallel with week 2</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 4</span>
+          <span class="dep-name">SEO &amp; metadata</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">needs a live URL from week 3</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 5</span>
+          <span class="dep-name">order operations</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">independent — start any time</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 6</span>
+          <span class="dep-name">UX polish &amp; mobile QA</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">test on the deployed site (week 3)</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 7</span>
+          <span class="dep-name">analytics &amp; monitoring</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">needs the live site from week 3</span>
+        </div>
+        <div class="dep-row">
+          <span class="dep-week">week 8</span>
+          <span class="dep-name">pre-launch QA &amp; go live</span>
+          <span class="dep-arrow">→</span>
+          <span class="dep-note">needs all prior weeks complete</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Out of scope -->
+    <div class="oos-section">
+      <div class="oos-title">intentionally out of scope — month 3 and beyond</div>
+      <div class="oos-grid">
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>payment gateway (Paystack)</strong>
+            <span class="oos-reason">WhatsApp-first checkout is correct for v1. add when you have consistent order volume.</span>
+          </div>
+        </div>
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>backend / database</strong>
+            <span class="oos-reason">products.js and a Google Sheet is your system of record. add a backend at ~50+ orders/month.</span>
+          </div>
+        </div>
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>mobile app</strong>
+            <span class="oos-reason">the site is already mobile-optimised. an app is a month 6+ decision after you understand usage patterns.</span>
+          </div>
+        </div>
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>inventory management system</strong>
+            <span class="oos-reason">manual stock tracking in the Google Sheet is sufficient for the catalog size in month 1–2.</span>
+          </div>
+        </div>
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>customer accounts / login</strong>
+            <span class="oos-reason">WhatsApp is your customer identity layer for now. accounts add friction and engineering complexity.</span>
+          </div>
+        </div>
+        <div class="oos-item">
+          <span class="oos-x">✕</span>
+          <div>
+            <strong>nationwide expansion</strong>
+            <span class="oos-reason">the footer already says "nationwide by 2027." perfect Lagos first. expand when operations are solid.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="doc-footer">
+      <div class="doc-footer-brand">koda<span>mart</span></div>
+      <div class="doc-footer-note">internal document · april 2026 · not for external distribution</div>
+    </div>
+
+  </div><!-- /page -->
+
+</body>
+</html>
