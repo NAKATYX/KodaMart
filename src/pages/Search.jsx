@@ -11,9 +11,9 @@ export default function Search() {
   return (
     <main className={styles.page}>
       <div className={styles.inner}>
-        <div className={styles.eyebrow}>search results</div>
+        <div className={styles.eyebrow}>Search Results</div>
         <h1 className={styles.title}>
-          {query ? `"${query}"` : 'search'}
+          {query ? `"${query}"` : 'Search'}
         </h1>
         {query && (
           <p className={styles.count}>
@@ -23,8 +23,8 @@ export default function Search() {
 
         {results.length === 0 && query && (
           <div className={styles.empty}>
-            <p className={styles.emptyTitle}>nothing here yet. we only stock it once we've tested it.</p>
-            <p className={styles.emptySub}>try searching for something else — phones, sony, macbook, jbl.</p>
+            <p className={styles.emptyTitle}>Nothing Here Yet. We Only Stock It Once We've Tested It.</p>
+            <p className={styles.emptySub}>Try searching for something else. Phones, Sony, MacBook, JBL.</p>
           </div>
         )}
 

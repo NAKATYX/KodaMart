@@ -28,20 +28,20 @@ function Hero({ navigate }) {
     <section className={styles.hero}>
       <div className={styles.heroInner}>
         <div className={styles.heroContent}>
-          <div className={styles.eyebrow}>delivery · trust · sorted</div>
+          <div className={styles.eyebrow}>Delivery · Trust · Sorted</div>
           <h1 className={styles.heroHeadline}>
-            kodamart exists so every shopper{' '}
-            <span className={styles.heroAccent}>can buy without worry.</span>
+            Every Product,{' '}
+            <span className={styles.heroAccent}>Sorted By Us.</span>
           </h1>
           <p className={styles.heroSub}>
-            every product, sorted by us. tested, trusted, owned end-to-end. that's how shopping should feel: comfortable.
+            KodaMart exists so every shopper can buy without worry. Tested, trusted, owned end-to-end. That's how shopping should feel: comfortable.
           </p>
           <div className={styles.heroCtas}>
             <Button variant="primary" size="lg" onClick={() => navigate('/category/phones')}>
-              shop comfortable
+              Shop Comfortable
             </Button>
             <Button variant="onPlum" size="lg" onClick={() => navigate('/about')}>
-              see how we sort
+              See How We Sort
             </Button>
           </div>
         </div>
@@ -89,10 +89,10 @@ function FeaturedSection({ navigate }) {
     <section className={styles.section}>
       <div className={styles.sectionHeader}>
         <div>
-          <div className={styles.eyebrowDark}>koda picks</div>
-          <h2 className={styles.sectionTitle}>hand-picked this week</h2>
+          <div className={styles.eyebrowDark}>Koda Picks</div>
+          <h2 className={styles.sectionTitle}>Hand-Picked This Week</h2>
         </div>
-        <button className={styles.seeAll} onClick={() => navigate('/category/phones')}>see everything →</button>
+        <button className={styles.seeAll} onClick={() => navigate('/category/phones')}>See Everything →</button>
       </div>
       <div className={styles.grid4}>
         {FEATURED.map(p => <ProductCard key={p.id} product={p} />)}
@@ -103,9 +103,9 @@ function FeaturedSection({ navigate }) {
 
 function TrustStrip() {
   const items = [
-    { icon: <TruckIcon size={24} />, label: 'same-day delivery', sub: 'we deliver same-day across lagos. orders confirmed on whatsapp.' },
-    { icon: <ShieldIcon size={24} />, label: 'no counterfeits, ever', sub: 'we own everything on the shelf. every item is sourced from authorized distributors and tested before we stock it.' },
-    { icon: <RefreshIcon size={24} />, label: '14-day returns', sub: 'something not right? we pick it up and sort you out.' },
+    { icon: <TruckIcon size={24} />, label: 'Same-Day Delivery', sub: 'We deliver same-day across Lagos. Orders confirmed on WhatsApp.' },
+    { icon: <ShieldIcon size={24} />, label: 'No Counterfeits, Ever', sub: 'We own everything on the shelf. Every item is sourced from authorized distributors and tested before we stock it.' },
+    { icon: <RefreshIcon size={24} />, label: '14-Day Returns', sub: 'Something not right? We pick it up and sort you out.' },
   ];
   return (
     <section className={styles.trustStrip}>
@@ -127,10 +127,10 @@ function ThisWeeksPicksSection({ navigate }) {
     <section className={styles.section}>
       <div className={styles.sectionHeader}>
         <div>
-          <div className={styles.eyebrowDark}>freshly stocked</div>
-          <h2 className={styles.sectionTitle}>new on the shelf</h2>
+          <div className={styles.eyebrowDark}>Freshly Stocked</div>
+          <h2 className={styles.sectionTitle}>New On The Shelf</h2>
         </div>
-        <button className={styles.seeAll} onClick={() => navigate('/category/phones')}>see everything →</button>
+        <button className={styles.seeAll} onClick={() => navigate('/category/phones')}>See Everything →</button>
       </div>
       <div className={styles.grid4}>
         {PICKS.map(p => <ProductCard key={p.id} product={p} />)}
@@ -143,19 +143,19 @@ function Newsletter() {
   return (
     <section className={styles.newsletter}>
       <div className={styles.newsletterInner}>
-        <div className={styles.eyebrow} style={{ color: '#FFBE5C' }}>get the curator's note</div>
-        <h2 className={styles.newsletterTitle}>know when we stock something new.</h2>
+        <div className={styles.eyebrow} style={{ color: '#FFBE5C' }}>Get The Curator's Note</div>
+        <h2 className={styles.newsletterTitle}>Know When We Stock Something New.</h2>
         <p className={styles.newsletterSub}>
-          we email once a week at most. what's new, what sold out, and why we chose it.
+          We email once a week at most. What's new, what sold out, and why we chose it.
         </p>
-        <form className={styles.newsletterForm} onSubmit={e => { e.preventDefault(); alert('subscribed. thanks!'); }}>
+        <form className={styles.newsletterForm} onSubmit={e => { e.preventDefault(); alert('Subscribed. Thanks!'); }}>
           <input
             type="email"
             required
-            placeholder="your email · we don't share it."
+            placeholder="Your Email · We Don't Share It."
             className={styles.newsletterInput}
           />
-          <Button variant="primary" type="submit">keep me posted</Button>
+          <Button variant="primary" type="submit">Keep Me Posted</Button>
         </form>
       </div>
     </section>

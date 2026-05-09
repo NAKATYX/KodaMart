@@ -20,8 +20,8 @@ export default function Product() {
 
   if (!product) return (
     <div className={styles.notFound}>
-      <p>product not found.</p>
-      <button onClick={() => navigate('/')}>← back home</button>
+      <p>Product Not Found.</p>
+      <button onClick={() => navigate('/')}>← Back Home</button>
     </div>
   );
 
@@ -34,7 +34,7 @@ export default function Product() {
   };
 
   const waMsg = encodeURIComponent(
-    `hi kodamart 👋 i'm interested in:\n\n${name} — ₦${price.toLocaleString()}\n\ncan you confirm availability and delivery to my address in lagos?`
+    `Hi KodaMart 👋 I'm interested in:\n\n${name} — ₦${price.toLocaleString()}\n\nCan you confirm availability and delivery to my address in Lagos?`
   );
 
   return (
@@ -42,7 +42,7 @@ export default function Product() {
       <div className={styles.inner}>
         {/* Breadcrumb */}
         <nav className={styles.breadcrumb}>
-          <Link to="/">home</Link>
+          <Link to="/">Home</Link>
           <ChevronRightIcon size={13} />
           <Link to={`/category/${category}`}>{category}</Link>
           <ChevronRightIcon size={13} />
@@ -69,8 +69,8 @@ export default function Product() {
           {/* Buy box */}
           <div className={styles.buyBox}>
             <div className={styles.badges}>
-              <Badge kind="verified">koda verified</Badge>
-              <Badge kind="stock">in stock · lagos</Badge>
+              <Badge kind="verified">Koda Verified</Badge>
+              <Badge kind="stock">In Stock · Lagos</Badge>
             </div>
 
             <h1 className={styles.name}>{name}</h1>
@@ -81,7 +81,7 @@ export default function Product() {
                   <StarIcon key={n} size={14} filled={n <= Math.round(rating)} />
                 ))}
                 <span className={styles.ratingNum}>{rating.toFixed(1)}</span>
-                <span className={styles.ratingCount}>({reviews} reviews)</span>
+                <span className={styles.ratingCount}>({reviews} Reviews)</span>
               </div>
             )}
 
@@ -92,7 +92,7 @@ export default function Product() {
 
             <div className={styles.ctas}>
               <Button variant="primary" size="lg" onClick={handleAdd} style={{ flex: 1 }}>
-                {added ? '✓ added to cart' : 'add to cart'}
+                {added ? '✓ Added To Cart' : 'Add To Cart'}
               </Button>
               <a
                 href={`https://wa.me/2348012345678?text=${waMsg}`}
@@ -101,7 +101,7 @@ export default function Product() {
                 className={styles.waBtn}
               >
                 <WhatsAppIcon size={18} />
-                ask on whatsapp
+                Ask On WhatsApp
               </a>
             </div>
 
@@ -109,24 +109,24 @@ export default function Product() {
             <div className={styles.trustItems}>
               <div className={styles.trustItem}>
                 <TruckIcon size={18} />
-                <span>delivery in 90 minutes across lagos</span>
+                <span>Same-Day Delivery Across Lagos</span>
               </div>
               <div className={styles.trustItem}>
                 <ShieldIcon size={18} />
-                <span>one-year warranty, handled by us</span>
+                <span>One-Year Warranty, Handled By Us</span>
               </div>
               <div className={styles.trustItem}>
                 <RefreshIcon size={18} />
-                <span>30-day returns. we pick it up.</span>
+                <span>14-Day Returns. We Pick It Up.</span>
               </div>
             </div>
 
             {/* Why we stock this */}
             <div className={styles.whyBox}>
-              <div className={styles.whyTitle}>why we stock this</div>
+              <div className={styles.whyTitle}>Why We Stock This</div>
               <p className={styles.whySub}>
-                we tested three units before adding {name.split(' ')[0]} {name.split(' ')[1]} to the shelf.
-                build quality matched the spec sheet, our return rate is under 1%,
+                We tested three units before adding {name.split(' ')[0]} {name.split(' ')[1]} to the shelf.
+                Build quality matched the spec sheet, our return rate is under 1%,
                 and it's the same product we'd put in our own homes.
               </p>
             </div>
@@ -136,7 +136,7 @@ export default function Product() {
         {/* Related products */}
         {related.length > 0 && (
           <section className={styles.related}>
-            <h2 className={styles.relatedTitle}>more in {category}</h2>
+            <h2 className={styles.relatedTitle}>More In {category}</h2>
             <div className={styles.relatedGrid}>
               {related.map(p => <ProductCard key={p.id} product={p} />)}
             </div>

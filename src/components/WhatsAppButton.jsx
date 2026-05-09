@@ -8,10 +8,10 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       className={styles.btn}
-      aria-label="chat with us on whatsapp"
+      aria-label="chat with us on WhatsApp"
     >
       <WhatsAppIcon size={26} />
-      <span className={styles.label}>chat with us</span>
+      <span className={styles.label}>Chat With Us</span>
     </a>
   );
 }

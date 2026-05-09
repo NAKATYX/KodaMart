@@ -7,11 +7,11 @@ import { searchProducts } from '../data/products';
 import styles from './Header.module.css';
 
 const NAV = [
-  { label: 'phones',    path: '/category/phones' },
-  { label: 'audio',     path: '/category/audio' },
-  { label: 'computing', path: '/category/computing' },
-  { label: 'tv',        path: '/category/tv' },
-  { label: 'home',      path: '/category/home' },
+  { label: 'Phones',    path: '/category/phones' },
+  { label: 'Audio',     path: '/category/audio' },
+  { label: 'Computing', path: '/category/computing' },
+  { label: 'TV',        path: '/category/tv' },
+  { label: 'Home',      path: '/category/home' },
 ];
 
 export default function Header() {
@@ -70,7 +70,7 @@ export default function Header() {
             <div className={[styles.searchBox, searchOpen ? styles.searchExpanded : ''].join(' ')}>
               <SearchIcon size={15} />
               <input
-                placeholder="search the shelf"
+                placeholder="Search The Shelf"
                 value={query}
                 onChange={e => { setQuery(e.target.value); setSearchOpen(true); }}
                 onFocus={() => setSearchOpen(true)}
@@ -99,7 +99,7 @@ export default function Header() {
           {/* Cart */}
           <button className={styles.cartBtn} onClick={() => setOpen(true)} aria-label="open cart">
             <BagIcon size={16} />
-            <span>cart</span>
+            <span>Cart</span>
             {count > 0 && <span className={styles.cartBadge}>{count}</span>}
           </button>
 

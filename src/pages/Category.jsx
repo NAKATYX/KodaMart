@@ -5,10 +5,10 @@ import ProductCard from '../components/ProductCard';
 import styles from './Category.module.css';
 
 const SORTS = [
-  { id: 'newest',    label: 'newest first' },
-  { id: 'price-asc', label: 'price: low to high' },
-  { id: 'price-desc', label: 'price: high to low' },
-  { id: 'rating',    label: 'top rated' },
+  { id: 'newest',     label: 'Newest First' },
+  { id: 'price-asc',  label: 'Price: Low To High' },
+  { id: 'price-desc', label: 'Price: High To Low' },
+  { id: 'rating',     label: 'Top Rated' },
 ];
 
 export default function Category() {
@@ -51,8 +51,8 @@ export default function Category() {
 
   if (!category) return (
     <div className={styles.notFound}>
-      <p>category not found.</p>
-      <button onClick={() => navigate('/')}>← back home</button>
+      <p>Category Not Found.</p>
+      <button onClick={() => navigate('/')}>← Back Home</button>
     </div>
   );
 
@@ -60,7 +60,7 @@ export default function Category() {
     <main className={styles.page}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div className={styles.eyebrow}>shop · {category.label}</div>
+          <div className={styles.eyebrow}>Shop · {category.label}</div>
           <h1 className={styles.title}>{category.label}</h1>
         </header>
 
@@ -68,32 +68,32 @@ export default function Category() {
           {/* Sidebar filters */}
           <aside className={styles.sidebar}>
             {(selectedBrands.length + selectedPrices.length) > 0 && (
-              <button className={styles.clearAll} onClick={clearAll}>clear all filters</button>
+              <button className={styles.clearAll} onClick={clearAll}>Clear All Filters</button>
             )}
 
-            <FilterGroup title="brand">
+            <FilterGroup title="Brand">
               {brandsInCat.map(b => (
                 <FilterItem key={b} label={b} checked={selectedBrands.includes(b)} onChange={() => toggleBrand(b)} />
               ))}
             </FilterGroup>
 
-            <FilterGroup title="price">
+            <FilterGroup title="Price">
               {PRICE_RANGES.map(r => (
                 <FilterItem key={r.id} label={r.label} checked={selectedPrices.includes(r.id)} onChange={() => togglePrice(r.id)} />
               ))}
             </FilterGroup>
 
-            <FilterGroup title="status">
-              <FilterItem label="in stock" checked={false} onChange={() => {}} />
-              <FilterItem label="koda verified" checked={false} onChange={() => {}} />
-              <FilterItem label="on sale" checked={false} onChange={() => {}} />
+            <FilterGroup title="Status">
+              <FilterItem label="In Stock" checked={false} onChange={() => {}} />
+              <FilterItem label="Koda Verified" checked={false} onChange={() => {}} />
+              <FilterItem label="On Sale" checked={false} onChange={() => {}} />
             </FilterGroup>
           </aside>
 
           {/* Product grid */}
           <div className={styles.content}>
             <div className={styles.toolbar}>
-              <span className={styles.count}>showing {filtered.length} product{filtered.length !== 1 ? 's' : ''}</span>
+              <span className={styles.count}>Showing {filtered.length} product{filtered.length !== 1 ? 's' : ''}</span>
               <select
                 className={styles.sort}
                 value={sort}
@@ -105,9 +105,9 @@ export default function Category() {
 
             {filtered.length === 0 ? (
               <div className={styles.empty}>
-                <div className={styles.emptyTitle}>nothing matches those filters.</div>
-                <div className={styles.emptySub}>try removing a filter or two.</div>
-                <button className={styles.clearAll} onClick={clearAll} style={{ marginTop: 16 }}>clear filters</button>
+                <div className={styles.emptyTitle}>Nothing Matches Those Filters.</div>
+                <div className={styles.emptySub}>Try Removing A Filter Or Two.</div>
+                <button className={styles.clearAll} onClick={clearAll} style={{ marginTop: 16 }}>Clear Filters</button>
               </div>
             ) : (
               <div className={styles.grid}>

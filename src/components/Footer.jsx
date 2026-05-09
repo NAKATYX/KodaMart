@@ -4,31 +4,31 @@ import styles from './Footer.module.css';
 
 const COLS = [
   {
-    title: 'shop',
+    title: 'Shop',
     links: [
-      { label: 'phones',    to: '/category/phones' },
-      { label: 'audio',     to: '/category/audio' },
-      { label: 'computing', to: '/category/computing' },
-      { label: 'tv',        to: '/category/tv' },
-      { label: 'kitchen',   to: '/category/kitchen' },
+      { label: 'Phones',    to: '/category/phones' },
+      { label: 'Audio',     to: '/category/audio' },
+      { label: 'Computing', to: '/category/computing' },
+      { label: 'TV',        to: '/category/tv' },
+      { label: 'Kitchen',   to: '/category/kitchen' },
     ],
   },
   {
-    title: 'support',
+    title: 'Support',
     links: [
-      { label: 'delivery info', to: '/' },
-      { label: 'returns',       to: '/' },
-      { label: 'whatsapp us',   href: 'https://wa.me/2348012345678' },
-      { label: 'contact',       to: '/' },
+      { label: 'Delivery Info', to: '/' },
+      { label: 'Returns',       to: '/' },
+      { label: 'WhatsApp Us',   href: 'https://wa.me/2348012345678' },
+      { label: 'Contact',       to: '/' },
     ],
   },
   {
-    title: 'company',
+    title: 'Company',
     links: [
-      { label: 'about kodamart', to: '/about' },
-      { label: 'how we curate',  to: '/about' },
-      { label: 'careers',        to: '/' },
-      { label: 'press',          to: '/' },
+      { label: 'About KodaMart', to: '/about' },
+      { label: 'How We Curate',  to: '/about' },
+      { label: 'Careers',        to: '/' },
+      { label: 'Press',          to: '/' },
     ],
   },
 ];
@@ -41,10 +41,10 @@ export default function Footer() {
           <div className={styles.brand}>
             <Logo size={34} onPlum />
             <p className={styles.tagline}>
-              curated electronics and household goods, owned and shipped by us. lagos-based. nationwide by 2027.
+              Curated electronics and household goods, owned and shipped by us. Lagos-based. Nationwide by 2027.
             </p>
             <a href="https://wa.me/2348012345678" className={styles.waLink} target="_blank" rel="noopener noreferrer">
-              whatsapp us →
+              WhatsApp Us →
             </a>
           </div>
 
@@ -66,8 +66,8 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span>© 2026 tckova limited · kodamart.ng</span>
-          <span>lagos, nigeria</span>
+          <span>© 2026 Tckova Limited · KodaMart.ng</span>
+          <span>Lagos, Nigeria</span>
         </div>
       </div>
     </footer>

@@ -8,10 +8,10 @@ export default function About() {
       {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <div className={styles.eyebrow}>about kodamart</div>
-          <h1 className={styles.heroTitle}>we chose every single thing on this shelf.</h1>
+          <div className={styles.eyebrow}>About KodaMart</div>
+          <h1 className={styles.heroTitle}>We Chose Every Single Thing On This Shelf.</h1>
           <p className={styles.heroSub}>
-            a lagos team. every product on the shelf is bought, tested, and shipped by us.
+            A Lagos team. Every product on the shelf is bought, tested, and shipped by us.
           </p>
         </div>
       </section>
@@ -20,13 +20,13 @@ export default function About() {
       <section className={styles.story}>
         <div className={styles.storyInner}>
           <div className={styles.storyText}>
-            <div className={styles.eyebrowDark}>the problem we're solving</div>
-            <h2 className={styles.storyTitle}>the big marketplaces have a million products. you can't trust most of them.</h2>
+            <div className={styles.eyebrowDark}>The Problem We're Solving</div>
+            <h2 className={styles.storyTitle}>The Big Marketplaces Have A Million Products. You Can't Trust Most Of Them.</h2>
             <p className={styles.storyBody}>
-              the big marketplaces aggregate thousands of sellers. nobody's checking if that iPhone is genuine, if that blender will last six months, or if anyone will pick up the phone when something goes wrong.
+              The big marketplaces aggregate thousands of sellers. Nobody's checking if that iPhone is genuine, if that blender will last six months, or if anyone will pick up the phone when something goes wrong.
             </p>
             <p className={styles.storyBody} style={{ marginTop: 16 }}>
-              we built kodamart to be the opposite. a few hundred products. every one tested. everything we sell, we own. when something breaks, you call us, not a random seller who's disappeared.
+              We built KodaMart to be the opposite. A few hundred products. Every one tested. Everything we sell, we own. When something breaks, you call us, not a random seller who's disappeared.
             </p>
           </div>
           <div className={styles.storyVisual}>
@@ -47,24 +47,24 @@ export default function About() {
       {/* Three pillars */}
       <section className={styles.pillars}>
         <div className={styles.pillarsInner}>
-          <div className={styles.eyebrowDark}>how we work</div>
-          <h2 className={styles.pillarsTitle}>three things we will never compromise on</h2>
+          <div className={styles.eyebrowDark}>How We Work</div>
+          <h2 className={styles.pillarsTitle}>Three Things We Will Never Compromise On</h2>
           <div className={styles.pillarsGrid}>
             {[
               {
                 icon: '→→→',
-                label: 'delivery',
-                body: 'we deliver same-day across lagos. every order is confirmed on whatsapp before it leaves our warehouse. no hidden delays, no vague "in transit" updates.',
+                label: 'Delivery',
+                body: 'We deliver same-day across Lagos. Every order is confirmed on WhatsApp before it leaves our warehouse. No hidden delays, no vague "in transit" updates.',
               },
               {
                 icon: 'K',
-                label: 'trust',
-                body: "we own everything we sell. there are no third-party sellers on kodamart. that means no counterfeits, no grey-market units, no 'sold by marketplace_seller_3472'.",
+                label: 'Trust',
+                body: "We own everything we sell. There are no third-party sellers on KodaMart. That means no counterfeits, no grey-market units, no 'sold by marketplace_seller_3472'.",
               },
               {
                 icon: '●',
-                label: 'sorted',
-                body: "we sort every product before it reaches the shelf. nothing is stocked unless we'd put it in our own home. small catalog by design. fewer choices, all of them good.",
+                label: 'Sorted',
+                body: "We sort every product before it reaches the shelf. Nothing is stocked unless we'd put it in our own home. Small catalog by design. Fewer choices, all of them good.",
               },
             ].map(p => (
               <div key={p.label} className={styles.pillar}>
@@ -80,10 +80,10 @@ export default function About() {
       {/* CTA */}
       <section className={styles.cta}>
         <div className={styles.ctaInner}>
-          <h2 className={styles.ctaTitle}>ready to shop things you can actually trust?</h2>
+          <h2 className={styles.ctaTitle}>Ready To Shop Things You Can Actually Trust?</h2>
           <div className={styles.ctaBtns}>
-            <Link to="/category/phones"><Button variant="primary" size="lg">shop phones</Button></Link>
-            <Link to="/category/audio"><Button variant="ghost" size="lg">shop audio</Button></Link>
+            <Link to="/category/phones"><Button variant="primary" size="lg">Shop Phones</Button></Link>
+            <Link to="/category/audio"><Button variant="ghost" size="lg">Shop Audio</Button></Link>
           </div>
         </div>
       </section>

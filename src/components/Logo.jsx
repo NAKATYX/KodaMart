@@ -26,7 +26,7 @@ export default function Logo({ size = 36, onPlum = false }) {
         lineHeight: 1,
         userSelect: 'none',
       }}>
-        <span style={{ color: wm1 }}>koda</span><span style={{ color: wm2 }}>mart</span>
+        <span style={{ color: wm1 }}>Koda</span><span style={{ color: wm2 }}>Mart</span>
       </span>
     </div>
   );
