@@ -52,7 +52,8 @@ export default function Header() {
     <header className={[styles.header, scrolled ? styles.scrolled : ''].join(' ')}>
       <div className={styles.inner}>
         <Link to="/" className={styles.logoLink}>
-          <Logo size={34} />
+          <Logo size={32} />
+          <span style={{ fontWeight: 800, fontSize: '16px', color: '#2B0B5E', marginLeft: '6px', letterSpacing: '-0.02em' }}>KodaMart</span>
         </Link>
 
         <nav className={styles.nav}>

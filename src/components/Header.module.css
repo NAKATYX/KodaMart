@@ -24,26 +24,32 @@
   height: 64px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 40px;
 }
 
-.logoLink { text-decoration: none; flex-shrink: 0; }
+.logoLink {
+  text-decoration: none;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
 
 .nav {
   display: flex;
-  gap: 20px;
+  gap: 32px;
   flex: 1;
+  align-items: center;
 }
 
 .navLink {
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: var(--weight-semibold);
   color: var(--fg-2);
-  text-transform: lowercase;
   text-decoration: none;
   transition: color var(--dur-fast) var(--ease-standard);
   white-space: nowrap;
+  letter-spacing: 0.3px;
 }
 .navLink:hover { color: var(--ink); }
 .navActive { color: var(--koda-orange) !important; }
@@ -51,7 +57,7 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-shrink: 0;
 }
 
@@ -62,11 +68,11 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 14px;
+  padding: 8px 14px;
   background: var(--neutral-50);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  width: 220px;
+  width: 240px;
   color: var(--fg-3);
   transition: width var(--dur-normal) var(--ease-standard),
               border-color var(--dur-fast) var(--ease-standard);
@@ -74,7 +80,7 @@
 .searchBox:focus-within {
   border-color: var(--koda-orange);
   background: #fff;
-  width: 280px;
+  width: 300px;
 }
 
 .searchInput {
@@ -150,16 +156,15 @@
 .cartBtn {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 10px 18px;
+  gap: 8px;
+  padding: 10px 20px;
   background: var(--ink);
   color: #fff;
   border: none;
   border-radius: var(--radius-pill);
   font-family: var(--font-display);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-semibold);
   font-size: 13px;
-  text-transform: lowercase;
   cursor: pointer;
   transition: background var(--dur-fast);
   white-space: nowrap;
@@ -208,9 +213,9 @@
 @media (max-width: 768px) {
   .nav { display: none; }
   .menuBtn { display: flex; }
-  .searchBox { width: 160px; }
-  .searchBox:focus-within { width: 200px; }
-  .inner { gap: 16px; }
+  .searchBox { width: 140px; }
+  .searchBox:focus-within { width: 180px; }
+  .inner { gap: 12px; }
 }
 
 @media (max-width: 480px) {

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Get-Content 'KodaMart Homepage.html' -Encoding UTF8 | Select-String -Pattern '\\(section|Feature|Testimonial|Review|FAQ|Why|Benefit|Trust\\)' -AllMatches | Select-Object -First 30\")",
+      "mcp__Claude_in_Chrome__browser_batch",
+      "mcp__Claude_in_Chrome__computer",
+      "Bash(powershell -Command \"python -m http.server 8888 --bind 127.0.0.1\")",
+      "Bash(Start-Sleep -Seconds 2)",
+      "Bash(Write-Host \"Server started on http://localhost:8888\")",
+      "Bash(python -m http.server 8888 --bind 127.0.0.1)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(Start-Sleep -Seconds 5)",
+      "Bash(Get-Content C:\\\\Users\\\\oliva\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\C--Users-oliva-Documents-Kodamart-kodamart-web--claude-worktrees-great-brattain-12e546\\\\beca5239-57c4-4508-b57f-5d6cf1c43e73\\\\tasks\\\\brmc22wss.output -Tail 15)",
+      "Bash(sleep 5 && tail -15 /tmp/claude/C--Users-oliva-Documents-Kodamart-kodamart-web--claude-worktrees-great-brattain-12e546/beca5239-57c4-4508-b57f-5d6cf1c43e73/tasks/brmc22wss.output 2>/dev/null || echo \"Waiting for server...\")",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "mcp__Claude_in_Chrome__navigate",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
