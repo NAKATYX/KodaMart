@@ -3,16 +3,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import Logo from './Logo';
 import { SearchIcon, BagIcon, CloseIcon, MenuIcon } from './icons';
 import { useCart } from '../context/CartContext';
-import { searchProducts } from '../data/products';
+import { searchProducts, CATEGORIES } from '../data/products';
 import styles from './Header.module.css';
-
-const NAV = [
-  { label: 'Phones',    path: '/category/phones' },
-  { label: 'Audio',     path: '/category/audio' },
-  { label: 'Computing', path: '/category/computing' },
-  { label: 'TV',        path: '/category/tv' },
-  { label: 'Home',      path: '/category/home' },
-];
 
 export default function Header() {
   const { count, setOpen } = useCart();
@@ -21,6 +13,8 @@ export default function Header() {
   const [results, setResults] = useState([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [expanded, setExpanded]     = useState(null);
   const navigate  = useNavigate();
   const location  = useLocation();
   const searchRef = useRef(null);
@@ -36,7 +30,7 @@ export default function Header() {
     setResults(searchProducts(query).slice(0, 6));
   }, [query]);
 
-  useEffect(() => { setMobileMenu(false); }, [location]);
+  useEffect(() => { setMobileMenu(false); setAccountOpen(false); }, [location]);
 
   const handleSearchKey = (e) => {
     if (e.key === 'Enter' && query.trim()) {
@@ -50,19 +44,25 @@ export default function Header() {
 
   return (
     <header className={[styles.header, scrolled ? styles.scrolled : ''].join(' ')}>
-      <div className={styles.inner}>
+      <div className={styles.top}>
         <Link to="/" className={styles.logoLink}>
-          <Logo size={32} />
-          <span style={{ fontWeight: 800, fontSize: '16px', color: '#2B0B5E', marginLeft: '6px', letterSpacing: '-0.02em' }}>KodaMart</span>
+          <Logo size={34} />
+          <span style={{ fontSize: '18px', fontWeight: 700, color: '#2B0B5E', marginLeft: '4px' }}>KodaMart</span>
         </Link>
 
-        <nav className={styles.nav}>
-          {NAV.map(n => (
-            <Link key={n.path} to={n.path}
-              className={[styles.navLink, location.pathname === n.path ? styles.navActive : ''].join(' ')}>
-              {n.label}
+        {/* Desktop categories */}
+        <nav className={styles.categories}>
+          {CATEGORIES.map(cat => (
+            <Link
+              key={cat.id}
+              to={`/category/${cat.id}`}
+              className={[styles.catPill, location.pathname.startsWith(`/category/${cat.id}`) ? styles.catPillActive : ''].join(' ')}
+            >
+              {cat.label}
             </Link>
           ))}
+          <Link to="/about" className={styles.catPill}>How We Sort</Link>
+          <a href="#sale" className={[styles.catPill, styles.sale].join(' ')}>Sale</a>
         </nav>
 
         <div className={styles.actions}>
@@ -97,6 +97,20 @@ export default function Header() {
             )}
           </div>
 
+          {/* Account dropdown */}
+          <div className={styles.accountDropdown}>
+            <button className={styles.accountBtn} onClick={() => setAccountOpen(!accountOpen)} aria-label="account menu">
+              Account
+            </button>
+            {accountOpen && (
+              <div className={styles.accountMenu}>
+                <a href="#profile" className={styles.accountLink}>Profile</a>
+                <a href="#orders" className={styles.accountLink}>Orders</a>
+                <a href="#help" className={styles.accountLink}>Help</a>
+              </div>
+            )}
+          </div>
+
           {/* Cart */}
           <button className={styles.cartBtn} onClick={() => setOpen(true)} aria-label="open cart">
             <BagIcon size={16} />
@@ -114,8 +128,34 @@ export default function Header() {
       {/* Mobile nav */}
       {mobileMenu && (
         <nav className={styles.mobileNav}>
-          {NAV.map(n => (
-            <Link key={n.path} to={n.path} className={styles.mobileNavLink}>{n.label}</Link>
+          {CATEGORIES.map(cat => (
+            <div key={cat.id} className={styles.mobileNavGroup}>
+              <div className={styles.mobileNavRow}>
+                <Link to={`/category/${cat.id}`} className={styles.mobileNavLink}>
+                  {cat.label}
+                </Link>
+                <button
+                  className={styles.mobileExpandBtn}
+                  onClick={() => setExpanded(expanded === cat.id ? null : cat.id)}
+                  aria-label="expand subcategories"
+                >
+                  {expanded === cat.id ? '−' : '+'}
+                </button>
+              </div>
+              {expanded === cat.id && (
+                <div className={styles.mobileSubList}>
+                  {cat.subcategories.map(sub => (
+                    <Link
+                      key={sub.id}
+                      to={`/category/${cat.id}/${sub.id}`}
+                      className={styles.mobileSubLink}
+                    >
+                      {sub.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
         </nav>
       )}

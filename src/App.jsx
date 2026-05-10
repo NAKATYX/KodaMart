@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { CartProvider } from './context/CartContext';
+import TopBanner from './components/TopBanner';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
@@ -34,6 +35,7 @@ function Layout() {
   return (
     <>
       <ScrollToTop />
+      <TopBanner />
       <Header />
       <Routes>
         <Route path="/"              element={<Home />} />
